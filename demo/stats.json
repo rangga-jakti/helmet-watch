@@ -1,0 +1,39 @@
+{
+  "real_clip": {
+    "frames_processed": 80,
+    "inference_runs": 27,
+    "detections_by_label_on_inference_frames": {
+      "person": 1341,
+      "motorcycle": 269
+    },
+    "unique_tracks": 280,
+    "crossings": {
+      "person": {
+        "down": 21,
+        "up": 3
+      },
+      "motorcycle": {
+        "down": 7,
+        "up": 1
+      }
+    },
+    "processing_fps": 0.83,
+    "seconds": 96.7
+  },
+  "synthetic": {
+    "frames": 60,
+    "event_frame": 4
+  },
+  "store": {
+    "total_events": 1,
+    "avg_confidence": 0.9,
+    "first_event_s": 0.4,
+    "last_event_s": 0.4,
+    "events_per_hour": [
+      {
+        "hour": 0,
+        "count": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "frames": 60,
+  "baseline_full_frame_every_frame": {
+    "seconds": 33.8,
+    "fps": 1.78,
+    "avg_detections_per_frame": 6.5
+  },
+  "optimised_tiled_every_3rd_frame": {
+    "seconds": 49.72,
+    "fps": 1.21,
+    "inference_runs": 20,
+    "avg_detections_per_frame": 59.4
+  }
+}
