@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>helmet-watch dashboard</title>
+<style>
+  body { font-family: system-ui, sans-serif; background: #0f1720; color: #e6edf3;
+         margin: 0; padding: 32px; }
+  h1 { font-size: 24px; margin: 0 0 4px; }
+  .muted { color: #8fa3b5; }
+  .cards { display: flex; gap: 16px; flex-wrap: wrap; margin: 24px 0; }
+  .card { background: #16212c; border: 1px solid #24344a; border-radius: 10px;
+           padding: 16px 20px; min-width: 170px; }
+  .card .value { font-size: 32px; font-weight: 700; }
+  .card .name { color: #8fa3b5; font-size: 13px; text-transform: uppercase;
+                 letter-spacing: 0.06em; }
+  table { border-collapse: collapse; width: 100%; background: #16212c;
+           border: 1px solid #24344a; border-radius: 10px; overflow: hidden; }
+  th, td { text-align: left; padding: 10px 14px; font-size: 14px; }
+  th { color: #8fa3b5; border-bottom: 1px solid #24344a; }
+  .bar-row { display: flex; align-items: center; gap: 12px; margin: 6px 0; }
+  .bar-row span { width: 70px; color: #8fa3b5; font-size: 13px; }
+  .bar { height: 16px; background: #2dd4bf; border-radius: 3px; min-width: 2px; }
+  section { margin-top: 32px; }
+  h2 { font-size: 17px; }
+</style>
+</head>
+<body>
+<h1>helmet-watch dashboard</h1>
+<p class="muted">Violation events and traffic counts from the latest demo run.
+Helmet events in this run come from the synthetic logic test; the real clip
+uses a base COCO model with no helmet class.</p>
+<div class="cards">
+  <div class="card"><div class="value">1</div>
+    <div class="name">violation events</div></div>
+  <div class="card"><div class="value">280</div>
+    <div class="name">tracks in real clip</div></div>
+  <div class="card"><div class="value">32</div>
+    <div class="name">line crossings</div></div>
+  <div class="card"><div class="value">0.83</div>
+    <div class="name">processing fps</div></div>
+</div>
+<section>
+<h2>Events per hour</h2>
+<div class="bar-row"><span>hour 0</span><div class="bar" style="width:100%"></div><strong>1</strong></div>
+</section>
+<section>
+<h2>Violation events</h2>
+<table>
+<tr><th>id</th><th>track</th><th>time</th><th>frame</th><th>confidence</th>
+<th>votes</th><th>evidence</th></tr>
+<tr><td>1</td><td>#1</td><td>0.4s</td><td>4</td><td>0.90</td><td>4/5</td><td>/home/hatch/workspace/helmet-watch/data/evidence/track-1.jpg</td></tr>
+</table>
+</section>
+</body>
+</html>

@@ -1,0 +1,21 @@
+# helmet-watch settings. Tune these per camera instead of editing code.
+
+[detector]
+confidence = 0.25
+
+[voting]
+window = 9
+min_votes = 5
+threshold = 0.6
+
+[counting]
+# Horizontal counting line, as a fraction of frame height (0 top, 1 bottom).
+line_y = 0.72
+# Only count tracks whose centre is inside this x range (fractions of width).
+zone_x = [0.0, 1.0]
+
+[performance]
+# Tiled inference finds far more small riders but costs more per run, so it
+# runs every Nth frame and the tracker carries boxes in between.
+inference_every_n_frames = 3
+tile_grid = [3, 2]
