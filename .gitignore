@@ -6,3 +6,6 @@ data/frames/
 models/*.onnx
 demo/*.mp4
 .pytest_cache/
+data/evidence/
+data/annotated/
+*.db
