@@ -11,10 +11,16 @@ records one violation event per rider into a small FastAPI backend.
 - Detects people and motorcycles with YOLO11n (ONNX Runtime, CPU).
 - Tracks each rider with a stable id, motion trail, and a counting line
   that totals crossings per direction.
-- Votes on helmet status per track over a sliding window. One flicker
-  frame cannot create a violation, and one rider cannot create two events.
+- Votes on helmet status per person track over a sliding window. One
+  flicker frame cannot create a violation, one rider cannot create two
+  events, and one helmet reading is assigned to exactly one rider, so a
+  bare head cannot vote on the person and the motorcycle box at once.
+  Event confidence is the helmet model reading confidence, not the
+  rider detector score.
 - Stores confirmed events in SQLite with an evidence crop, and serves
   them through FastAPI: `/health`, `/events`, `/stats`, `/events.csv`.
+  Event listing and CSV export accept `min_confidence`, `since_s`, and
+  `until_s` filters.
 - Ships a one-page static dashboard (`dashboard.html`) built from the
   event database.
 
@@ -192,6 +198,13 @@ with synthetic detections and the detector is a replaceable part.
   almost none in testing, so frames are extracted at high quality.
 - This is a portfolio prototype, not an enforcement system. No accuracy
   claim is made for helmet decisions on real footage yet.
+- The API has no authentication, including `POST /events`. Run it on
+  localhost or behind your own auth proxy; do not expose it as is.
+
+## License
+
+Code in this repository is MIT licensed, see `LICENSE`. Third-party
+models, weights, and clips keep their own licenses below.
 
 ## Sources and licenses
 
@@ -241,5 +254,7 @@ with synthetic detections and the detector is a replaceable part.
 .venv/bin/python -m pytest -q
 ```
 
-27 tests cover voting, tracking, counting, configuration, the pipeline,
-and the API.
+48 tests cover voting, tracking, counting, configuration validation, the
+pipeline, one-reading-one-rider association, evidence handling, the API
+input bounds and filters, and CSV export safety. CI runs them on Python
+3.11 and 3.12.
