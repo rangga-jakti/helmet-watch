@@ -43,7 +43,7 @@ def main() -> None:
         f"<td>{e['timestamp_s']:.1f}s</td><td>{e['frame_index']}</td>"
         f"<td>{e['confidence']:.2f}</td>"
         f"<td>{e['votes_no_helmet']}/{e['votes_total']}</td>"
-        f"<td>{html.escape(e['evidence_path'] or '-')}</td>"
+        f"<td>{html.escape(Path(e['evidence_path']).name if e['evidence_path'] else '-')}</td>"
         "</tr>"
         for e in events
     ) or '<tr><td colspan="7" class="muted">No events recorded yet.</td></tr>'
