@@ -9,9 +9,10 @@ def iou(a: BBox, b: BBox) -> float:
     inter = max(0.0, x2 - x1) * max(0.0, y2 - y1)
     if inter == 0.0:
         return 0.0
-    area_a = (a[2] - a[0]) * (a[3] - a[1])
-    area_b = (b[2] - b[0]) * (b[3] - b[1])
-    return inter / (area_a + area_b - inter)
+    area_a = max(0.0, a[2] - a[0]) * max(0.0, a[3] - a[1])
+    area_b = max(0.0, b[2] - b[0]) * max(0.0, b[3] - b[1])
+    union = area_a + area_b - inter
+    return inter / union if union > 0 else 0.0
 
 
 class IouTracker:
@@ -35,6 +36,12 @@ class IouTracker:
         high_confidence: float = 0.5,
         max_missed: int = 15,
     ) -> None:
+        if not 0.0 <= iou_threshold < 1.0:
+            raise ValueError("iou_threshold must be in [0, 1)")
+        if not 0.0 <= high_confidence <= 1.0:
+            raise ValueError("high_confidence must be between 0 and 1")
+        if max_missed < 0:
+            raise ValueError("max_missed must not be negative")
         self.iou_threshold = iou_threshold
         self.high_confidence = high_confidence
         self.max_missed = max_missed

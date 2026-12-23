@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import math
 from collections import deque
 
 from .types import HELMET, NO_HELMET, UNKNOWN, BBox, ViolationEvent
@@ -49,6 +50,8 @@ class HelmetVoter:
         """Feed one observation. Returns an event the first time the track
         is confirmed as riding without a helmet, otherwise ``None``."""
         if helmet_status not in (HELMET, NO_HELMET):
+            return None
+        if not math.isfinite(confidence) or not 0.0 <= confidence <= 1.0:
             return None
         votes = self._votes.setdefault(track_id, deque(maxlen=self.window))
         votes.append((helmet_status, confidence))

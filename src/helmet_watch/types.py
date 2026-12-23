@@ -24,6 +24,7 @@ class Detection:
     confidence: float
     bbox: BBox
     helmet: str | None = None
+    helmet_confidence: float | None = None
 
 
 @dataclass
