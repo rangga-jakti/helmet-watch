@@ -17,6 +17,12 @@ class CountingLine:
         line_y_fraction: float = 0.72,
         zone_x_fraction: tuple[float, float] = (0.0, 1.0),
     ) -> None:
+        if not 0.0 <= line_y_fraction <= 1.0:
+            raise ValueError("line_y_fraction must be between 0 and 1")
+        if len(zone_x_fraction) != 2 or not (
+            0.0 <= zone_x_fraction[0] < zone_x_fraction[1] <= 1.0
+        ):
+            raise ValueError("zone_x_fraction must be an increasing pair in 0..1")
         self.line_y_fraction = line_y_fraction
         self.zone_x_fraction = zone_x_fraction
         self._previous_y: dict[int, float] = {}
@@ -24,6 +30,8 @@ class CountingLine:
         self.counts: dict[str, dict[str, int]] = {}
 
     def update(self, tracks: list[Track], frame_w: int, frame_h: int) -> None:
+        if frame_w <= 0 or frame_h <= 0:
+            raise ValueError("frame dimensions must be positive")
         line_y = self.line_y_fraction * frame_h
         zone_left = self.zone_x_fraction[0] * frame_w
         zone_right = self.zone_x_fraction[1] * frame_w
@@ -53,3 +61,13 @@ class CountingLine:
             per_label = self.counts.get(label, {})
             return per_label.get("down", 0) + per_label.get("up", 0)
         return sum(v["down"] + v["up"] for v in self.counts.values())
+
+    def prune(self, live_track_ids: set[int]) -> None:
+        """Forget positions of tracks that no longer exist.
+
+        Counted keys are kept on purpose: ids are never reused, so a
+        pruned track can never be counted twice if it somehow returns.
+        """
+        self._previous_y = {
+            tid: y for tid, y in self._previous_y.items() if tid in live_track_ids
+        }
